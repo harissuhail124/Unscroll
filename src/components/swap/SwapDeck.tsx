@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Check, RefreshCw } from 'lucide-react';
 import { Mood } from '../../types';
 import { useSettings } from '../../context/SettingsContext';
 import { SWAP_IDEAS_BY_MOOD, SwapIdea } from '../../data/swapIdeas';
@@ -67,15 +68,15 @@ export const SwapDeck: React.FC<SwapDeckProps> = ({ initialMood, onActivityRecor
         </p>
       </div>
 
-      {/* Mood Filter Pill Bar */}
+      {/* Mood Filter Pill Bar (wrapped so all 5 moods are immediately discoverable) */}
       <div
+        role="group"
+        aria-label="Filter swap ideas by mood"
         style={{
           display: 'flex',
+          flexWrap: 'wrap',
           gap: '6px',
-          overflowX: 'auto',
-          paddingBottom: '8px',
-          marginBottom: '16px',
-          scrollbarWidth: 'none'
+          marginBottom: '16px'
         }}
       >
         {ALL_MOODS.map((m) => {
@@ -84,11 +85,12 @@ export const SwapDeck: React.FC<SwapDeckProps> = ({ initialMood, onActivityRecor
             <button
               key={m}
               onClick={() => handleSelectMood(m)}
+              aria-pressed={isSelected}
               className={`btn ${isSelected ? 'btn-primary' : 'btn-secondary'}`}
               style={{
                 padding: '6px 12px',
                 fontSize: '0.78rem',
-                minHeight: '32px',
+                minHeight: '34px',
                 whiteSpace: 'nowrap'
               }}
             >
@@ -142,19 +144,23 @@ export const SwapDeck: React.FC<SwapDeckProps> = ({ initialMood, onActivityRecor
               className="btn btn-primary"
               style={{ flex: 1, padding: '9px 8px', fontSize: '0.82rem' }}
             >
-              I did this!
+              <Check size={15} aria-hidden="true" />
+              <span>I did this!</span>
             </button>
             <button
               onClick={handleNextIdea}
               className="btn btn-secondary"
               style={{ flex: 1, padding: '9px 8px', fontSize: '0.82rem' }}
             >
-              Another idea
+              <RefreshCw size={14} aria-hidden="true" />
+              <span>Another idea</span>
             </button>
           </div>
 
           {completedNotice && (
             <div
+              role="status"
+              aria-live="polite"
               style={{
                 marginTop: '12px',
                 padding: '10px',
@@ -166,7 +172,7 @@ export const SwapDeck: React.FC<SwapDeckProps> = ({ initialMood, onActivityRecor
                 textAlign: 'center'
               }}
             >
-              Well done! You chose purpose over the scroll loop.
+              Well done! Recorded toward your 7-day progress.
             </div>
           )}
         </div>

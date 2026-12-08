@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ChevronRight, ArrowRight, RotateCcw } from 'lucide-react';
 import { Mood } from '../../types';
 import { useSettings } from '../../context/SettingsContext';
 import { GeometricAccent } from '../common/GeometricAccent';
@@ -57,22 +58,36 @@ export const PauseView: React.FC<PauseViewProps> = ({ onNavigateToSwap }) => {
           <GeometricAccent variant="watermark" opacity={0.06} />
           
           <div style={{ marginBottom: '14px' }}>
-            <span
-              style={{
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                color: 'var(--accent-emerald-text)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em'
-              }}
-            >
-              Before you scroll
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
+              <span
+                style={{
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  color: 'var(--accent-emerald-text)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.05em'
+                }}
+              >
+                Before you scroll
+              </span>
+              <span
+                style={{
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  color: 'var(--accent-teal)',
+                  backgroundColor: 'var(--accent-teal-subtle)',
+                  padding: '2px 8px',
+                  borderRadius: 'var(--radius-full)'
+                }}
+              >
+                Step 1 of 2
+              </span>
+            </div>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginTop: '4px', color: 'var(--text-primary)' }}>
               What is pulling you to your phone?
             </h2>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-              Recognizing the impulse is the first step to owning your time.
+              Tap what fits right now to start a 30-second pause.
             </p>
           </div>
 
@@ -84,18 +99,24 @@ export const PauseView: React.FC<PauseViewProps> = ({ onNavigateToSwap }) => {
                 className="btn btn-secondary"
                 style={{
                   display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'flex-start',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
                   padding: '12px 14px',
-                  textAlign: 'left'
+                  textAlign: 'left',
+                  width: '100%'
                 }}
               >
-                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                  {mood}
-                </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 400 }}>
-                  {subtitle}
-                </span>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                  <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    {mood}
+                  </span>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 400 }}>
+                    {subtitle}
+                  </span>
+                </div>
+                <ChevronRight size={18} style={{ color: 'var(--text-muted)', flexShrink: 0 }} aria-hidden="true" />
               </button>
             ))}
           </div>
@@ -115,12 +136,28 @@ export const PauseView: React.FC<PauseViewProps> = ({ onNavigateToSwap }) => {
               padding: '0 4px'
             }}
           >
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              Feeling: <strong>{selectedMood}</strong>
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span
+                style={{
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  color: 'var(--accent-teal)',
+                  backgroundColor: 'var(--accent-teal-subtle)',
+                  padding: '2px 8px',
+                  borderRadius: 'var(--radius-full)'
+                }}
+              >
+                Step 2 of 2
+              </span>
+              <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                Feeling: <strong>{selectedMood}</strong>
+              </span>
+            </div>
 
             {settings.faithFeatures && (
               <div
+                role="group"
+                aria-label="Pause mode"
                 style={{
                   display: 'inline-flex',
                   backgroundColor: 'var(--bg-card)',
@@ -131,6 +168,7 @@ export const PauseView: React.FC<PauseViewProps> = ({ onNavigateToSwap }) => {
               >
                 <button
                   onClick={() => setPauseMode('breath')}
+                  aria-pressed={pauseMode === 'breath'}
                   className={`btn ${pauseMode === 'breath' ? 'btn-primary' : 'btn-subtle'}`}
                   style={{ padding: '4px 10px', fontSize: '0.75rem', minHeight: '28px' }}
                 >
@@ -138,6 +176,7 @@ export const PauseView: React.FC<PauseViewProps> = ({ onNavigateToSwap }) => {
                 </button>
                 <button
                   onClick={() => setPauseMode('tasbih')}
+                  aria-pressed={pauseMode === 'tasbih'}
                   className={`btn ${pauseMode === 'tasbih' ? 'btn-primary' : 'btn-subtle'}`}
                   style={{ padding: '4px 10px', fontSize: '0.75rem', minHeight: '28px' }}
                 >
@@ -182,7 +221,8 @@ export const PauseView: React.FC<PauseViewProps> = ({ onNavigateToSwap }) => {
                 className="btn btn-primary"
                 style={{ padding: '14px', fontSize: '0.95rem' }}
               >
-                Swap it (Find a 5-minute alternative)
+                <span>Swap it (Find a 5-minute alternative)</span>
+                <ArrowRight size={17} aria-hidden="true" />
               </button>
 
               <button
@@ -196,9 +236,10 @@ export const PauseView: React.FC<PauseViewProps> = ({ onNavigateToSwap }) => {
               <button
                 onClick={handleResetPause}
                 className="btn-subtle"
-                style={{ fontSize: '0.8rem', padding: '6px' }}
+                style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.8rem', padding: '6px' }}
               >
-                Back to Pause check-in
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Back to Pause check-in</span>
               </button>
             </div>
           ) : (

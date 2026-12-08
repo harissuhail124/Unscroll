@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Check } from 'lucide-react';
 import { CheckInRating, CheckIn } from '../../types';
 import { SafeStorage, STORAGE_KEYS } from '../../services/storage';
 import { recordActiveToday } from '../../services/streak';
@@ -57,33 +58,42 @@ export const DrainMeter: React.FC<DrainMeterProps> = ({ onCheckInAdded }) => {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
-        {RATINGS.map(({ rating, label, desc, color, bg }) => (
-          <button
-            key={rating}
-            onClick={() => handleSelectRating(rating)}
-            className="btn btn-secondary"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-start',
-              padding: '12px',
-              border: recentRating === rating ? `2px solid ${color}` : '1px solid var(--border-subtle)',
-              backgroundColor: recentRating === rating ? bg : 'var(--bg-card-subtle)',
-              textAlign: 'left'
-            }}
-          >
-            <span style={{ fontSize: '0.95rem', fontWeight: 700, color }}>
-              {label}
-            </span>
-            <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-              {desc}
-            </span>
-          </button>
-        ))}
+        {RATINGS.map(({ rating, label, desc, color, bg }) => {
+          const isSelected = recentRating === rating;
+          return (
+            <button
+              key={rating}
+              onClick={() => handleSelectRating(rating)}
+              aria-pressed={isSelected}
+              className="btn btn-secondary"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                padding: '12px',
+                border: isSelected ? `2px solid ${color}` : '1px solid var(--border-subtle)',
+                backgroundColor: isSelected ? bg : 'var(--bg-card-subtle)',
+                textAlign: 'left'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                <span style={{ fontSize: '0.95rem', fontWeight: 700, color }}>
+                  {label}
+                </span>
+                {isSelected && <Check size={15} style={{ color }} aria-hidden="true" />}
+              </div>
+              <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                {desc}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {recentRating && (
         <div
+          role="status"
+          aria-live="polite"
           style={{
             marginTop: '12px',
             padding: '10px 14px',
@@ -95,7 +105,7 @@ export const DrainMeter: React.FC<DrainMeterProps> = ({ onCheckInAdded }) => {
             textAlign: 'center'
           }}
         >
-          Check-in recorded. Tuning into your post-scroll state breaks the autopilot habit.
+          Check-in ({recentRating}) recorded. Tuning into your post-scroll state breaks the autopilot habit.
         </div>
       )}
     </section>

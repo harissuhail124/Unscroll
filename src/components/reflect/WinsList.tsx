@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 import { WinItem } from '../../types';
 import { SafeStorage, STORAGE_KEYS } from '../../services/storage';
@@ -82,10 +83,12 @@ export const WinsList: React.FC = () => {
           />
           <button
             type="submit"
+            disabled={!textInput.trim()}
             className="btn btn-primary"
-            style={{ padding: '10px 16px', fontSize: '0.82rem', whiteSpace: 'nowrap' }}
+            style={{ padding: '10px 16px', fontSize: '0.82rem', whiteSpace: 'nowrap', gap: '4px' }}
           >
-            Add
+            <Plus size={15} aria-hidden="true" />
+            <span>Add</span>
           </button>
         </div>
       </form>
@@ -131,10 +134,11 @@ export const WinsList: React.FC = () => {
               <button
                 onClick={() => handleDeleteWin(win.id)}
                 className="btn-subtle"
-                style={{ padding: '4px 8px', fontSize: '0.75rem', color: 'var(--text-muted)' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', fontSize: '0.75rem', color: 'var(--text-muted)' }}
                 aria-label={`Delete entry: ${win.text}`}
               >
-                Delete
+                <Trash2 size={13} aria-hidden="true" />
+                <span>Delete</span>
               </button>
             </div>
           ))}

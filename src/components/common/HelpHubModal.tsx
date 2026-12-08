@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { X, Check } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 import { GeometricAccent } from './GeometricAccent';
 
@@ -11,6 +12,16 @@ export const HelpHubModal: React.FC<HelpHubModalProps> = ({ isOpen, onClose }) =
   const { settings, updateSettings } = useSettings();
   const [counselorInput, setCounselorInput] = useState(settings.campusCounselorContact);
   const [isSaved, setIsSaved] = useState(false);
+
+  // Keyboard Escape constraint & backdrop dismissal
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -26,6 +37,9 @@ export const HelpHubModal: React.FC<HelpHubModalProps> = ({ isOpen, onClose }) =
       role="dialog"
       aria-modal="true"
       aria-labelledby="helphub-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       style={{
         position: 'fixed',
         inset: 0,
@@ -61,11 +75,12 @@ export const HelpHubModal: React.FC<HelpHubModalProps> = ({ isOpen, onClose }) =
           </div>
           <button
             onClick={onClose}
-            className="btn-subtle"
-            style={{ padding: '4px 10px', fontSize: '0.85rem', cursor: 'pointer' }}
+            className="btn btn-secondary"
+            style={{ padding: '4px 10px', fontSize: '0.82rem', minHeight: '34px', gap: '4px' }}
             aria-label="Close Help Hub"
           >
-            Close
+            <X size={14} aria-hidden="true" />
+            <span>Close</span>
           </button>
         </div>
 
@@ -125,8 +140,13 @@ export const HelpHubModal: React.FC<HelpHubModalProps> = ({ isOpen, onClose }) =
                 Save Contact
               </button>
               {isSaved && (
-                <span style={{ fontSize: '0.82rem', color: 'var(--accent-emerald)', fontWeight: 600 }}>
-                  Saved locally
+                <span
+                  role="status"
+                  aria-live="polite"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.82rem', color: 'var(--accent-emerald)', fontWeight: 600 }}
+                >
+                  <Check size={14} aria-hidden="true" />
+                  <span>Saved locally</span>
                 </span>
               )}
             </div>

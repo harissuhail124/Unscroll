@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { useSettings, PAKISTAN_CITIES } from '../../context/SettingsContext';
 import { GeometricAccent } from '../common/GeometricAccent';
 import { ThemeMode, AsrJuristicMethod } from '../../types';
@@ -58,17 +59,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
         <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0 }}>Settings</h2>
         <button
           onClick={onBack}
-          className="btn-subtle"
-          style={{ padding: '6px 12px', fontSize: '0.85rem', cursor: 'pointer' }}
+          className="btn btn-secondary"
+          style={{ padding: '6px 12px', fontSize: '0.82rem', minHeight: '36px', gap: '5px' }}
         >
-          Done
+          <ArrowLeft size={14} aria-hidden="true" />
+          <span>Done</span>
         </button>
       </div>
 
-      {/* Faith Features Switch (Section 3) */}
+      {/* Faith Features Toggle Switch (Section 3 + Norman Affordance/Signifier) */}
       <section className="card">
         <GeometricAccent variant="watermark" opacity={0.04} />
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
           <div>
             <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '4px' }}>
               Faith features
@@ -77,20 +79,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
               Includes local prayer times, dhikr tasbih, daily verified Qur'an ayat, adhkar, and faith-based swap quests. Can be turned off anytime.
             </p>
           </div>
-          <label style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', minHeight: '32px' }}>
-            <input
-              type="checkbox"
-              checked={settings.faithFeatures}
-              onChange={(e) => updateSettings({ faithFeatures: e.target.checked })}
-              style={{
-                width: '22px',
-                height: '22px',
-                accentColor: 'var(--accent-emerald)',
-                cursor: 'pointer'
-              }}
-              aria-label="Toggle faith features"
-            />
-          </label>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={settings.faithFeatures}
+            aria-label="Toggle faith features"
+            onClick={() => updateSettings({ faithFeatures: !settings.faithFeatures })}
+            className="toggle-switch"
+          >
+            <span className="toggle-switch-thumb" />
+          </button>
         </div>
       </section>
 
@@ -99,11 +97,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onBack }) => {
         <h3 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '10px' }}>
           Appearance
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+        <div role="group" aria-label="Theme mode" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
           {(['system', 'light', 'dark'] as ThemeMode[]).map((mode) => (
             <button
               key={mode}
               onClick={() => updateSettings({ theme: mode })}
+              aria-pressed={settings.theme === mode}
               className={`btn ${settings.theme === mode ? 'btn-primary' : 'btn-secondary'}`}
               style={{ padding: '8px 10px', fontSize: '0.82rem', textTransform: 'capitalize' }}
             >

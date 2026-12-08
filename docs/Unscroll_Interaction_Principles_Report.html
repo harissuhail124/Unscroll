@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Unscroll — Don Norman Interaction Principles, Affordances &amp; Signifiers</title>
+<meta name="author" content="Design Thinking team"/>
+<style>
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('file:///e:/Design Thinking/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('file:///e:/Design Thinking/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+    font-weight: 600; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('file:///e:/Design Thinking/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+    font-weight: 700; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Amiri';
+    src: url('file:///e:/Design Thinking/node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --emerald: #064e3b;
+    --teal: #0f766e;
+    --sand: #fbf9f5;
+    --gold: #b45309;
+    --blue: #1e40af;
+    --text: #1c1917;
+    --muted: #57534e;
+    --border: #e7e5e4;
+  }
+  html { font-size: 10pt; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: white; line-height: 1.58; }
+  .arabic { font-family: 'Amiri', serif; direction: rtl; text-align: right; font-size: 1.15em; line-height: 2; }
+  .page-break { page-break-after: always; }
+  .no-break { page-break-inside: avoid; }
+  .cover {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; background: var(--emerald); color: white; text-align: center;
+    padding: 56px 48px; gap: 16px;
+  }
+  .cover h1 { font-size: 2.8em; font-weight: 700; letter-spacing: -0.8px; color: white; line-height: 1.15; }
+  .cover .tagline { font-size: 1.05em; color: #a7f3d0; max-width: 520px; line-height: 1.5; }
+  .cover .meta { margin-top: 28px; font-size: 0.92em; color: #d1fae5; line-height: 2; }
+  .cover .meta strong { color: white; }
+  .cover .disclaimer { margin-top: 40px; font-size: 0.78em; color: #6ee7b7; }
+  .toc { padding: 40px 44px; }
+  .toc h2 { font-size: 1.45em; color: var(--emerald); margin-bottom: 20px; border-bottom: 2px solid var(--emerald); padding-bottom: 8px; }
+  .toc ol { counter-reset: toc; list-style: none; }
+  .toc li { counter-increment: toc; display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px dotted var(--border); font-size: 0.95em; }
+  .toc li::before { content: counter(toc) "."; color: var(--teal); font-weight: 700; min-width: 24px; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .section { padding: 28px 36px; }
+  h2.section-title {
+    font-size: 1.38em; font-weight: 700; color: var(--emerald);
+    border-left: 5px solid var(--gold); padding-left: 12px; margin-bottom: 16px;
+  }
+  h3 { font-size: 1.06em; font-weight: 700; color: var(--teal); margin: 16px 0 8px; }
+  h4 { font-size: 0.96em; font-weight: 700; color: var(--emerald); margin: 12px 0 6px; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+  strong { color: var(--emerald); }
+  code { font-family: Consolas, monospace; font-size: 0.88em; background: #f5f5f4; padding: 1px 4px; border-radius: 4px; }
+  .callout {
+    background: #f0fdf4; border-left: 4px solid var(--teal);
+    padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 0.9em;
+  }
+  .callout.warning { background: #fffbeb; border-color: var(--gold); }
+  .callout.blue { background: #eff6ff; border-color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8em; margin: 14px 0; page-break-inside: auto; }
+  thead { background: var(--emerald); color: white; }
+  thead th { padding: 8px 9px; text-align: left; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #f7f7f5; }
+  td, th { padding: 7px 9px; border: 1px solid var(--border); vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  .screenshot-row { display: flex; gap: 14px; justify-content: center; margin: 16px 0; flex-wrap: wrap; }
+  .screenshot-fig { display: flex; flex-direction: column; align-items: center; gap: 6px; page-break-inside: avoid; }
+  .app-screenshot { width: 175px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+  figcaption { font-size: 0.74em; color: var(--muted); text-align: center; max-width: 195px; }
+  .compare-card {
+    border: 1px solid var(--border); border-radius: 10px; background: #fafaf9;
+    padding: 14px; margin: 14px 0;
+  }
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .compare-fig { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .compare-img { width: 195px; border-radius: 14px; border: 1px solid #d6d3d1; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+  .badge-before {
+    font-size: 0.68em; font-weight: 700; letter-spacing: 0.04em;
+    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .badge-after {
+    font-size: 0.68em; font-weight: 700; letter-spacing: 0.04em;
+    background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .compare-caption { font-size: 0.84em; color: var(--text); margin-top: 10px; margin-bottom: 0; border-top: 1px solid var(--border); padding-top: 8px; }
+  .diagram-wrap { display: flex; justify-content: center; margin: 18px 0; overflow: hidden; }
+  .diagram-wrap svg { max-width: 100%; }
+  .strong-badge  { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 999px; font-size: 0.8em; font-weight: 600; }
+  .partial-badge { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 999px; font-size: 0.8em; font-weight: 600; }
+  .none-badge    { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 999px; font-size: 0.8em; font-weight: 600; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+  .chip { background: #ecfdf5; color: var(--emerald); border: 1px solid #a7f3d0; border-radius: 999px; padding: 3px 11px; font-size: 0.8em; font-weight: 600; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+  .footer-note { font-size: 0.78em; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 16px; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<div class="cover page-break">
+  <div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="64" height="64" style="opacity:0.35;">
+  <g transform="translate(40,40)">
+    <polygon points="0,-36 8,-8 36,0 8,8 0,36 -8,8 -36,0 -8,-8" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+    <polygon points="0,-36 8,-8 36,0 8,8 0,36 -8,8 -36,0 -8,-8" fill="none" stroke="#fbbf24" stroke-width="2.5" transform="rotate(45)"/>
+    <circle r="6" fill="#fbbf24" opacity="0.6"/>
+  </g>
+</svg></div>
+  <h1>Don Norman's Principles of Interaction in Unscroll</h1>
+  <p class="tagline">Application of Fundamental Interaction Principles, Affordances, and Signifiers — with Previous-Step Mapping and Before/After Screenshot Proof</p>
+  <div class="meta">
+    <div><strong>Project</strong> — Unscroll (Digital Well-Being &amp; Mental Health PWA)</div>
+    <div><strong>Course</strong> — Design Thinking Midterm | Fall 2026</div>
+    <div><strong>Team</strong> — [Team member names]</div>
+    <div><strong>Date</strong> — 10 November 2026</div>
+  </div>
+  <p class="disclaimer">Unscroll is not a counselor or a medical service.</p>
+</div>
+
+<div class="toc page-break">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#overview">Introduction &amp; Theoretical Framework</a></li>
+    <li><a href="#mapping-prev">Mapping Principles to Previous Build Steps</a></li>
+    <li><a href="#principles">Don Norman's 7 Principles Applied to Unscroll</a></li>
+    <li><a href="#affordances-signifiers">Affordances &amp; Signifiers — Exact Component Locations</a></li>
+    <li><a href="#proof">Visual Proof: Before vs. After Screenshots (390 px Mobile)</a></li>
+    <li><a href="#verification">Build &amp; Automated Verification</a></li>
+  </ol>
+</div>
+
+<div class="section" id="overview">
+  <h2 class="section-title">1. Introduction &amp; Theoretical Framework</h2>
+  <p>This report documents how Don Norman's fundamental principles of interaction (from <em>The Design of Everyday Things</em>) — specifically <strong>Discoverability, Feedback, Conceptual Model, Affordances, Signifiers, Mappings, and Constraints</strong> — were systematically audited against the previous build of the <strong>Unscroll</strong> web application and strengthened directly in the production React + TypeScript codebase.</p>
+  <p>Every change described here bridges either the <strong>Gulf of Execution</strong> (helping students immediately understand what actions are available and how to perform them without cognitive friction) or the <strong>Gulf of Evaluation</strong> (providing clear, non-shaming visual and ARIA feedback on what state changed).</p>
+  <div class="diagram-wrap no-break">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 190" width="740" height="176" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+  <rect x="6"   y="18" width="242" height="150" rx="10" fill="#ecfdf5" stroke="#064e3b" stroke-width="1.5"/>
+  <text x="127" y="42" text-anchor="middle" fill="#064e3b" font-weight="700" font-size="13">Gulf of Execution</text>
+  <text x="127" y="61" text-anchor="middle" fill="#374151" font-size="10.5">"How do I use this?"</text>
+  <text x="20"  y="86" fill="#064e3b" font-weight="600" font-size="10.5">1. Discoverability (Header, Tabs, Moods)</text>
+  <text x="20"  y="106" fill="#064e3b" font-weight="600" font-size="10.5">2. Affordances (Dial, Switch, Buttons)</text>
+  <text x="20"  y="126" fill="#064e3b" font-weight="600" font-size="10.5">3. Signifiers (Icons, Step Pills, Labels)</text>
+  <text x="20"  y="146" fill="#064e3b" font-weight="600" font-size="10.5">4. Constraints (Disabled, Escape, Confirm)</text>
+
+  <rect x="295" y="45" width="210" height="95" rx="10" fill="#064e3b"/>
+  <text x="400" y="78" text-anchor="middle" fill="white" font-weight="700" font-size="14">Unscroll App</text>
+  <text x="400" y="98" text-anchor="middle" fill="#a7f3d0" font-size="11">Conceptual Model:</text>
+  <text x="400" y="116" text-anchor="middle" fill="#d1fae5" font-size="11">Pause -> Swap -> Reflect -> Reach</text>
+
+  <rect x="552" y="18" width="242" height="150" rx="10" fill="#eff6ff" stroke="#1e40af" stroke-width="1.5"/>
+  <text x="673" y="42" text-anchor="middle" fill="#1e40af" font-weight="700" font-size="13">Gulf of Evaluation</text>
+  <text x="673" y="61" text-anchor="middle" fill="#374151" font-size="10.5">"What just happened?"</text>
+  <text x="566" y="88" fill="#1e40af" font-weight="600" font-size="10.5">5. Feedback (Progress Ring, Copied!,</text>
+  <text x="580" y="104" fill="#1e40af" font-size="10">Live Status Banners, Active States)</text>
+  <text x="566" y="128" fill="#1e40af" font-weight="600" font-size="10.5">6. Mapping (Tab Order, Chart Colors,</text>
+  <text x="580" y="144" fill="#1e40af" font-size="10">7-Day Left-to-Right Grid)</text>
+
+  <line x1="248" y1="92" x2="293" y2="92" stroke="#064e3b" stroke-width="2" marker-end="url(#na)"/>
+  <line x1="505" y1="92" x2="550" y2="92" stroke="#1e40af" stroke-width="2" marker-end="url(#na2)"/>
+  <defs>
+    <marker id="na" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#064e3b"/></marker>
+    <marker id="na2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1e40af"/></marker>
+  </defs>
+</svg></div>
+  <div class="callout">
+    <strong>Design constraint preserved:</strong> All interaction upgrades strictly preserved Unscroll's safety-by-design rules: zero emojis, zero shaming language, zero third-party network calls, 100% local persistence, and <code>prefers-reduced-motion</code> compliance. Icons were introduced exclusively from the locally bundled <code>lucide-react</code> SVG library paired with clear text labels.
+  </div>
+</div>
+
+<div class="section" id="mapping-prev">
+  <h2 class="section-title">2. Mapping Principles to Previous Build Steps</h2>
+  <p>During our milestone-by-milestone build of Unscroll, several features worked functionally in the previous step, yet visual inspection at a 390 px mobile viewport revealed gaps where affordances, signifiers, mappings, or constraints could be strengthened. The table below traces each <strong>previous build step / screen</strong> to the exact Norman principle applied now:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">Previous Step / Screen</th>
+        <th style="width:24%;">Previous Implementation Observed</th>
+        <th style="width:18%;">Norman Principle(s) Applied</th>
+        <th style="width:42%;">Upgrade Applied in Current Codebase</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>App Shell &amp; Tab Bar</strong><br/>(Milestone 1 &amp; 2)</td>
+        <td>Bottom tabs had text only (<code>Pause, Swap, Reflect, Reach</code>); header buttons were plain flat pills; opening Settings kept the previous bottom tab highlighted active.</td>
+        <td><strong>Discoverability</strong>,<br/><strong>Signifiers</strong>,<br/><strong>Feedback</strong></td>
+        <td>Added bundled <code>lucide-react</code> icons (<code>PauseCircle</code>, <code>Repeat</code>, <code>BookOpen</code>, <code>Users</code>, <code>LifeBuoy</code>, <code>Settings</code>) beside labels in <code>Header.tsx</code> and <code>Navigation.tsx</code>; cleared tab active highlight when <code>isSettingsOpen</code> is true and highlighted Settings button instead.</td>
+      </tr>
+      <tr>
+        <td><strong>Pause — Mood Prompt &amp; Breath/Tasbih</strong><br/>(Milestone 3)</td>
+        <td>Mood buttons had no forward arrow cue and no step indicator; Tasbih Arabic text aligned right instead of centered over the dial; tap circle had no progress ring; Wind-Down task used a non-interactive <code>readOnly</code> checkbox.</td>
+        <td><strong>Conceptual Model</strong>,<br/><strong>Mapping</strong>,<br/><strong>Affordances</strong>,<br/><strong>Feedback</strong></td>
+        <td>Added <code>Step 1 of 2</code> / <code>Step 2 of 2</code> pills and <code>ChevronRight</code> directional signifiers in <code>PauseView.tsx</code>; centered Arabic script over the dial and added an SVG circular progress ring + scale feedback (<code>.tasbih-dial</code>) in <code>TasbihCounter.tsx</code>; replaced the dead <code>readOnly</code> checkbox in <code>WindDownChecklist.tsx</code> with a status badge + <code>Pencil</code> edit button.</td>
+      </tr>
+      <tr>
+        <td><strong>Swap — Mood Filter &amp; Deck</strong><br/>(Milestone 4)</td>
+        <td>Mood pills used horizontal scroll (<code>overflowX: 'auto'</code>), clipping the 5th mood (<em>Just habit</em>) off-screen with no scroll signifier; action buttons lacked icons.</td>
+        <td><strong>Discoverability</strong>,<br/><strong>Signifiers</strong>,<br/><strong>Feedback</strong></td>
+        <td>Wrapped mood pills (<code>flexWrap: 'wrap'</code>) in <code>SwapDeck.tsx</code> so all 5 moods are visible immediately at 390 px; added <code>aria-pressed</code>, <code>Check</code> / <code>RefreshCw</code> icons, and <code>role="status"</code> live confirmation.</td>
+      </tr>
+      <tr>
+        <td><strong>Reflect — Drain Meter &amp; Wins List</strong><br/>(Milestone 5)</td>
+        <td>Drain buttons gave a 3 s text toast without an icon/selected checkmark; <em>My Wins / Shukr</em> <code>Add</code> button remained clickable even when input was empty; <code>Delete</code> was plain text.</td>
+        <td><strong>Constraints</strong>,<br/><strong>Feedback</strong>,<br/><strong>Signifiers</strong></td>
+        <td>Added <code>Check</code> signifier &amp; <code>aria-pressed</code> to selected Drain ratings in <code>DrainMeter.tsx</code>; added <code>disabled={!textInput.trim()}</code> constraint + <code>.btn:disabled</code> CSS + <code>Plus</code>/<code>Trash2</code> icons in <code>WinsList.tsx</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Reach — Templates &amp; Help Hub Modal</strong><br/>(Milestone 6)</td>
+        <td><code>Copy</code> button lacked clipboard icon signifier; <code>HelpHubModal</code> had no <code>Escape</code> key or backdrop click dismissal and its close button was flat text.</td>
+        <td><strong>Constraints</strong>,<br/><strong>Mapping</strong>,<br/><strong>Signifiers</strong></td>
+        <td>Added <code>Copy</code> / <code>Check</code> icons + <code>aria-live="polite"</code> feedback in <code>TemplateCards.tsx</code>; added <code>Escape</code> key listener, backdrop-click close, and bordered <code>X Close</code> button in <code>HelpHubModal.tsx</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Settings — Faith Toggle &amp; Navigation</strong><br/>(Milestone 7)</td>
+        <td><em>Faith features</em> used a raw square HTML <code>&lt;input type="checkbox"&gt;</code> rather than a switch control; <code>Done</code> was flat unbordered text.</td>
+        <td><strong>Affordances</strong>,<br/><strong>Signifiers</strong></td>
+        <td>Replaced raw checkbox with an accessible sliding toggle switch (<code>role="switch"</code>, <code>aria-checked</code>, <code>.toggle-switch</code> in <code>index.css</code> &amp; <code>SettingsView.tsx</code>); upgraded <code>Done</code> to a bordered <code>ArrowLeft</code> secondary button.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section page-break" id="principles">
+  <h2 class="section-title">3. Don Norman's 7 Principles Applied to Unscroll</h2>
+
+  <h3>3.1 Discoverability</h3>
+  <p>Users must be able to determine all possible actions and current state without guessing. In <code>SwapDeck.tsx</code>, wrapping the 5 mood pills instead of hiding the 5th pill inside an un-signified horizontal scroll tray ensures every mood (<code>Bored, Stressed, Lonely, Missing out, Just habit</code>) is immediately visible at 390 px. Persistent header pills (<code>Help Hub</code> and <code>Settings</code>) and labeled tab icons make global actions discoverable from every screen.</p>
+
+  <h3>3.2 Feedback</h3>
+  <p>Every user action returns immediate, proportional feedback. Examples in the updated build: tapping the Tasbih dial triggers a tactile press scale (<code>.tasbih-dial:active</code>), optional mobile vibration, and advances the SVG progress ring around the 176 px circle; tapping <code>Copy</code> flips the button style to primary emerald with a <code>Check</code> icon and <code>"Copied!"</code> status; tapping a Drain Meter rating highlights the border, shows a checkmark, and announces the recorded mood in a <code>role="status"</code> live region.</p>
+
+  <h3>3.3 Conceptual Model</h3>
+  <p>Unscroll projects a consistent 4-stage well-being mental model: <strong>Pause</strong> (interrupt urge) &rarr; <strong>Swap</strong> (replace with 5-minute action) &rarr; <strong>Reflect</strong> (notice post-scroll mood &amp; wins) &rarr; <strong>Reach</strong> (human connection &amp; Help Hub). Inside Pause, explicit <code>Step 1 of 2</code> and <code>Step 2 of 2</code> pills clarify the two-stage habit-interrupter sequence, followed by the post-pause decision card.</p>
+
+  <h3>3.4 Affordances</h3>
+  <p>Digital controls communicate how they can be manipulated through size, elevation, and form. All interactive targets obey a minimum <code>44px</code> touch target height in <code>src/index.css</code> (<code>touch-action: manipulation</code>), secondary buttons carry crisp borders and subtle elevation (<code>--shadow-sm</code>), the Tasbih counter uses a large 176 px circular dial inviting thumb taps, and the Faith toggle uses a pill-shaped sliding track affordance.</p>
+
+  <h3>3.5 Signifiers</h3>
+  <p>Where affordances are possible actions, signifiers communicate <em>where</em> and <em>what</em> to do. Unscroll uses paired icons + text labels (<code>ChevronRight</code> on mood rows indicating navigation forward, <code>Copy</code>/<code>Check</code> on templates, <code>Pencil</code> on wind-down task edit, <code>ArrowLeft</code> on Settings exit, <code>X</code> on modal close), uppercase section kickers, and gold-bordered <em>Today</em> pills on the 7-day tracker.</p>
+
+  <h3>3.6 Mappings</h3>
+  <p>Controls spatially and logically match their effects: bottom tabs flow left-to-right in chronological habit order (<code>Pause &rarr; Swap &rarr; Reflect &rarr; Reach</code>); the 7-day active tracker reads left-to-right ending on Today; the 2&times;2 Drain Meter colors (emerald, gold, indigo, rose) match the stacked bar chart and chronological dots directly below; the Tasbih Arabic phrase is centered directly above its transliteration and circular counter; and the <code>Breath | Tasbih</code> switch sits directly above the active tool.</p>
+
+  <h3>3.7 Constraints</h3>
+  <p>Constraints prevent user errors and protect safety: (1) <em>Logical constraints</em> disable the Wins <code>Add</code> button and Wind-Down <code>Save Task</code> button when text is empty (<code>disabled={!textInput.trim()}</code>), and disable answered quiz options in <code>DeenQuiz.tsx</code>; (2) <em>Safety constraints</em> enforce a two-step confirmation before deleting all local data in <code>SettingsView.tsx</code>, and enforce <code>Escape</code>/backdrop dismissal on <code>HelpHubModal.tsx</code>; (3) <em>Sensory constraints</em> stop breathing animations when <code>prefers-reduced-motion: reduce</code> is active.</p>
+</div>
+
+<div class="section page-break" id="affordances-signifiers">
+  <h2 class="section-title">4. Affordances &amp; Signifiers — Exact Component Locations</h2>
+  <p>The table below catalogs every key Affordance and Signifier implemented across Unscroll, naming the exact screen and source file where it resides:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Screen / Area</th>
+        <th style="width:22%;">Source File</th>
+        <th style="width:30%;">Affordance (Possible Action)</th>
+        <th style="width:30%;">Signifier (Perceptible Cue)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Top Header</td>
+        <td><code>components/common/Header.tsx</code></td>
+        <td>Open Help Hub modal; open/highlight Settings view</td>
+        <td><code>LifeBuoy</code> icon + teal pill border; <code>Settings</code> cog icon + active emerald fill when open</td>
+      </tr>
+      <tr>
+        <td>Bottom Tab Bar</td>
+        <td><code>components/common/Navigation.tsx</code></td>
+        <td>Switch among the 4 core tabs</td>
+        <td><code>PauseCircle</code>, <code>Repeat</code>, <code>BookOpen</code>, <code>Users</code> icons + labels + bottom emerald indicator bar (cleared in Settings)</td>
+      </tr>
+      <tr>
+        <td>Pause Mood Prompt</td>
+        <td><code>components/pause/PauseView.tsx</code></td>
+        <td>Select emotional pull to begin 30 s pause</td>
+        <td><code>Step 1 of 2</code> badge + bordered full-width cards with right-aligned <code>ChevronRight</code> arrows</td>
+      </tr>
+      <tr>
+        <td>Tasbih Dial</td>
+        <td><code>components/pause/TasbihCounter.tsx</code></td>
+        <td>Tap anywhere on 176 px circle to count dhikr (0–33)</td>
+        <td>SVG circular progress ring, scale press animation, centered Arabic text, and <code>"of 33 • Tap anywhere"</code> label</td>
+      </tr>
+      <tr>
+        <td>Night Wind-Down</td>
+        <td><code>components/pause/WindDownChecklist.tsx</code></td>
+        <td>Toggle sleep prep items; edit tomorrow's task</td>
+        <td>Native checkboxes on toggle rows; dashed/emerald status square + <code>Pencil</code> Edit button on task row (replacing readOnly checkbox)</td>
+      </tr>
+      <tr>
+        <td>Swap Deck</td>
+        <td><code>components/swap/SwapDeck.tsx</code></td>
+        <td>Switch mood filter; mark idea complete; cycle next idea</td>
+        <td>Wrapped mood pills with <code>aria-pressed</code>; <code>Check</code> icon on <em>I did this!</em>; <code>RefreshCw</code> icon on <em>Another idea</em></td>
+      </tr>
+      <tr>
+        <td>Drain Meter &amp; Wins</td>
+        <td><code>DrainMeter.tsx</code>, <code>WinsList.tsx</code></td>
+        <td>Record 1-tap mood rating; add or delete private win</td>
+        <td>Colored rating cards with <code>Check</code> badge; disabled opacity when input empty + <code>Plus</code> / <code>Trash2</code> icons</td>
+      </tr>
+      <tr>
+        <td>Reach Templates</td>
+        <td><code>components/reach/TemplateCards.tsx</code></td>
+        <td>Copy pre-written outreach SMS/WhatsApp message</td>
+        <td><code>Copy</code> icon flipping to emerald primary fill + <code>Check</code> icon + <code>"Copied!"</code> text</td>
+      </tr>
+      <tr>
+        <td>Help Hub Modal</td>
+        <td><code>components/common/HelpHubModal.tsx</code></td>
+        <td>Save counselor room/name; close modal via button, backdrop, or Escape</td>
+        <td>Bordered <code>X Close</code> button, <code>[Add campus counselor contact]</code> placeholder, <code>Check</code> saved badge</td>
+      </tr>
+      <tr>
+        <td>Settings View</td>
+        <td><code>components/settings/SettingsView.tsx</code></td>
+        <td>Toggle Faith features ON/OFF; return to previous tab</td>
+        <td>Sliding pill <code>role="switch"</code> track &amp; thumb (replacing bare checkbox); bordered <code>ArrowLeft Done</code> button</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section page-break" id="proof">
+  <h2 class="section-title">5. Visual Proof: Before vs. After Screenshots (390 px Mobile)</h2>
+  <p>All screenshots below were captured automatically via Playwright Chromium at a <strong>390 &times; 844 px</strong> mobile viewport in light mode using identical demo state in <code>localStorage</code>. Left images prove the unmodified previous build; right images prove the updated build after applying Don Norman's principles, affordances, and signifiers.</p>
+
+  
+    <div class="compare-card no-break">
+      <div class="compare-grid">
+        <figure class="compare-fig">
+          <span class="badge-before">PREVIOUS STATE (PROOF)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/before/pause.png" alt="Before: No step pill, no forward chevron signifiers, text-only nav" class="compare-img" />
+          <figcaption>Before: No step pill, no forward chevron signifiers, text-only nav</figcaption>
+        </figure>
+        <figure class="compare-fig">
+          <span class="badge-after">UPDATED (NORMAN APPLIED)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/after/pause.png" alt="After: Step 1 of 2 badge, ChevronRight signifiers, labeled icons in header & nav" class="compare-img" />
+          <figcaption>After: Step 1 of 2 badge, ChevronRight signifiers, labeled icons in header & nav</figcaption>
+        </figure>
+      </div>
+      <p class="compare-caption"><strong>Pause Tab (Discoverability, Conceptual Model &amp; Signifiers):</strong> Added <code>Step 1 of 2</code> badge and directional <code>ChevronRight</code> icons on each mood choice, plus <code>LifeBuoy</code>/<code>Settings</code> header icons and bottom tab icons.</p>
+    </div>
+
+  
+    <div class="compare-card no-break">
+      <div class="compare-grid">
+        <figure class="compare-fig">
+          <span class="badge-before">PREVIOUS STATE (PROOF)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/before/pause_tasbih.png" alt="Before: Arabic right-aligned away from center; static circle border" class="compare-img" />
+          <figcaption>Before: Arabic right-aligned away from center; static circle border</figcaption>
+        </figure>
+        <figure class="compare-fig">
+          <span class="badge-after">UPDATED (NORMAN APPLIED)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/after/pause_tasbih.png" alt="After: Centered Arabic mapping, Step 2 of 2 pill, live SVG progress ring (11/33)" class="compare-img" />
+          <figcaption>After: Centered Arabic mapping, Step 2 of 2 pill, live SVG progress ring (11/33)</figcaption>
+        </figure>
+      </div>
+      <p class="compare-caption"><strong>Pause &rarr; Tasbih Counter (Mapping, Affordances &amp; Feedback):</strong> Fixed the right-aligned Arabic misalignment spotted in the previous screenshot, added a <code>Step 2 of 2</code> badge, and wrapped the tap target in an SVG progress ring giving continuous visual feedback.</p>
+    </div>
+</div>
+
+<div class="section page-break">
+  
+    <div class="compare-card no-break">
+      <div class="compare-grid">
+        <figure class="compare-fig">
+          <span class="badge-before">PREVIOUS STATE (PROOF)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/before/swap.png" alt="Before: 5th mood ("Just habit") clipped off-screen; plain action buttons" class="compare-img" />
+          <figcaption>Before: 5th mood ("Just habit") clipped off-screen; plain action buttons</figcaption>
+        </figure>
+        <figure class="compare-fig">
+          <span class="badge-after">UPDATED (NORMAN APPLIED)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/after/swap.png" alt="After: All 5 mood pills wrapped & discoverable; Check & RefreshCw signifiers" class="compare-img" />
+          <figcaption>After: All 5 mood pills wrapped & discoverable; Check & RefreshCw signifiers</figcaption>
+        </figure>
+      </div>
+      <p class="compare-caption"><strong>Swap Tab (Discoverability &amp; Signifiers):</strong> Replaced clipped horizontal pill overflow with wrapped pills so all 5 moods are immediately discoverable on 390 px screens, and added <code>Check</code> / <code>RefreshCw</code> icons to actions.</p>
+    </div>
+
+  
+    <div class="compare-card no-break">
+      <div class="compare-grid">
+        <figure class="compare-fig">
+          <span class="badge-before">PREVIOUS STATE (PROOF)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/before/reflect_drain.png" alt="Before: Static rating card state; Add button active even when empty" class="compare-img" />
+          <figcaption>Before: Static rating card state; Add button active even when empty</figcaption>
+        </figure>
+        <figure class="compare-fig">
+          <span class="badge-after">UPDATED (NORMAN APPLIED)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/after/reflect_drain.png" alt="After: Checkmark feedback + status banner; disabled constraint on empty Add button" class="compare-img" />
+          <figcaption>After: Checkmark feedback + status banner; disabled constraint on empty Add button</figcaption>
+        </figure>
+      </div>
+      <p class="compare-caption"><strong>Reflect Tab (Constraints, Feedback &amp; Signifiers):</strong> Selected rating card displays a checkmark and live status announcement; the Wins/Shukr <code>Add</code> button enforces an empty-input constraint (<code>disabled</code> styling) and uses <code>Plus</code>/<code>Trash2</code> signifiers.</p>
+    </div>
+</div>
+
+<div class="section">
+  
+    <div class="compare-card no-break">
+      <div class="compare-grid">
+        <figure class="compare-fig">
+          <span class="badge-before">PREVIOUS STATE (PROOF)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/before/reach.png" alt="Before: Plain Copy buttons without copy icon or active confirmation state" class="compare-img" />
+          <figcaption>Before: Plain Copy buttons without copy icon or active confirmation state</figcaption>
+        </figure>
+        <figure class="compare-fig">
+          <span class="badge-after">UPDATED (NORMAN APPLIED)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/after/reach.png" alt="After: Copy/Check icons + Copied! primary feedback state on template card" class="compare-img" />
+          <figcaption>After: Copy/Check icons + Copied! primary feedback state on template card</figcaption>
+        </figure>
+      </div>
+      <p class="compare-caption"><strong>Reach Tab (Feedback &amp; Signifiers):</strong> Added <code>Copy</code> icons that transition to an emerald primary button with a <code>Check</code> icon and <code>"Copied!"</code> confirmation when tapped.</p>
+    </div>
+
+  
+    <div class="compare-card no-break">
+      <div class="compare-grid">
+        <figure class="compare-fig">
+          <span class="badge-before">PREVIOUS STATE (PROOF)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/before/settings.png" alt="Before: Raw square checkbox; flat "Done" text; false active tab ("Reach") on nav" class="compare-img" />
+          <figcaption>Before: Raw square checkbox; flat "Done" text; false active tab ("Reach") on nav</figcaption>
+        </figure>
+        <figure class="compare-fig">
+          <span class="badge-after">UPDATED (NORMAN APPLIED)</span>
+          <img src="file:///E:/Design Thinking/docs/screenshots/after/settings.png" alt="After: Accessible sliding toggle switch; bordered Done button; Settings active pill, no false tab highlight" class="compare-img" />
+          <figcaption>After: Accessible sliding toggle switch; bordered Done button; Settings active pill, no false tab highlight</figcaption>
+        </figure>
+      </div>
+      <p class="compare-caption"><strong>Settings View (Affordances, Signifiers &amp; System Status Feedback):</strong> Replaced the bare checkbox with a tactile sliding toggle switch (<code>role="switch"</code>), upgraded <code>Done</code> to a bordered <code>ArrowLeft</code> button, highlighted <code>Settings</code> in the header, and cleared the false bottom-tab highlight.</p>
+    </div>
+</div>
+
+<div class="section" id="verification">
+  <h2 class="section-title">6. Build &amp; Automated Verification</h2>
+  <p>After applying all UI interaction, affordance, and signifier enhancements, the full test suite and production PWA build were executed and verified:</p>
+  <ul>
+    <li><strong>Unit Tests (<code>npm test</code>):</strong> 3 test files (<code>checkin.test.ts</code>, <code>streak.test.ts</code>, <code>prayerTimes.test.ts</code>) — <strong>11 of 11 tests passed</strong>.</li>
+    <li><strong>TypeScript &amp; Vite Production Build (<code>npm run build</code>):</strong> Passed with zero TypeScript errors; generated PWA service worker precaching 32 entries.</li>
+    <li><strong>Visual Mobile Verification:</strong> All Before/After screenshots captured via headless Chromium at 390 &times; 844 px and embedded above.</li>
+  </ul>
+  <div class="footer-note">
+    Generated via Playwright Chromium (<code>npm run docs:pdf</code>) &nbsp;|&nbsp; Unscroll v1.0.0 &nbsp;|&nbsp; Unscroll is not a counselor or a medical service.
+  </div>
+</div>
+
+</body>
+</html>

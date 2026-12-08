@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Unscroll App Documentation</title>
+<meta name="author" content="Design Thinking team"/>
+<style>
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('file:///e:/Design Thinking/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('file:///e:/Design Thinking/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+    font-weight: 600; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('file:///e:/Design Thinking/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+    font-weight: 700; font-style: normal;
+  }
+  @font-face {
+    font-family: 'Amiri';
+    src: url('file:///e:/Design Thinking/node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --emerald: #064e3b;
+    --teal: #0f766e;
+    --sand: #fbf9f5;
+    --gold: #b45309;
+    --blue: #1e40af;
+    --text: #1c1917;
+    --muted: #57534e;
+    --border: #e7e5e4;
+  }
+  html { font-size: 10pt; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: white; line-height: 1.58; }
+  .arabic { font-family: 'Amiri', serif; direction: rtl; text-align: right; font-size: 1.15em; line-height: 2; }
+  .page-break { page-break-after: always; }
+  .no-break { page-break-inside: avoid; }
+  .cover {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; background: var(--emerald); color: white; text-align: center;
+    padding: 56px 48px; gap: 16px;
+  }
+  .cover h1 { font-size: 2.8em; font-weight: 700; letter-spacing: -0.8px; color: white; line-height: 1.15; }
+  .cover .tagline { font-size: 1.05em; color: #a7f3d0; max-width: 520px; line-height: 1.5; }
+  .cover .meta { margin-top: 28px; font-size: 0.92em; color: #d1fae5; line-height: 2; }
+  .cover .meta strong { color: white; }
+  .cover .disclaimer { margin-top: 40px; font-size: 0.78em; color: #6ee7b7; }
+  .toc { padding: 40px 44px; }
+  .toc h2 { font-size: 1.45em; color: var(--emerald); margin-bottom: 20px; border-bottom: 2px solid var(--emerald); padding-bottom: 8px; }
+  .toc ol { counter-reset: toc; list-style: none; }
+  .toc li { counter-increment: toc; display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px dotted var(--border); font-size: 0.95em; }
+  .toc li::before { content: counter(toc) "."; color: var(--teal); font-weight: 700; min-width: 24px; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .section { padding: 28px 36px; }
+  h2.section-title {
+    font-size: 1.38em; font-weight: 700; color: var(--emerald);
+    border-left: 5px solid var(--gold); padding-left: 12px; margin-bottom: 16px;
+  }
+  h3 { font-size: 1.06em; font-weight: 700; color: var(--teal); margin: 16px 0 8px; }
+  h4 { font-size: 0.96em; font-weight: 700; color: var(--emerald); margin: 12px 0 6px; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+  strong { color: var(--emerald); }
+  code { font-family: Consolas, monospace; font-size: 0.88em; background: #f5f5f4; padding: 1px 4px; border-radius: 4px; }
+  .callout {
+    background: #f0fdf4; border-left: 4px solid var(--teal);
+    padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 0.9em;
+  }
+  .callout.warning { background: #fffbeb; border-color: var(--gold); }
+  .callout.blue { background: #eff6ff; border-color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8em; margin: 14px 0; page-break-inside: auto; }
+  thead { background: var(--emerald); color: white; }
+  thead th { padding: 8px 9px; text-align: left; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #f7f7f5; }
+  td, th { padding: 7px 9px; border: 1px solid var(--border); vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  .screenshot-row { display: flex; gap: 14px; justify-content: center; margin: 16px 0; flex-wrap: wrap; }
+  .screenshot-fig { display: flex; flex-direction: column; align-items: center; gap: 6px; page-break-inside: avoid; }
+  .app-screenshot { width: 175px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+  figcaption { font-size: 0.74em; color: var(--muted); text-align: center; max-width: 195px; }
+  .compare-card {
+    border: 1px solid var(--border); border-radius: 10px; background: #fafaf9;
+    padding: 14px; margin: 14px 0;
+  }
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .compare-fig { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .compare-img { width: 195px; border-radius: 14px; border: 1px solid #d6d3d1; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+  .badge-before {
+    font-size: 0.68em; font-weight: 700; letter-spacing: 0.04em;
+    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .badge-after {
+    font-size: 0.68em; font-weight: 700; letter-spacing: 0.04em;
+    background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .compare-caption { font-size: 0.84em; color: var(--text); margin-top: 10px; margin-bottom: 0; border-top: 1px solid var(--border); padding-top: 8px; }
+  .diagram-wrap { display: flex; justify-content: center; margin: 18px 0; overflow: hidden; }
+  .diagram-wrap svg { max-width: 100%; }
+  .strong-badge  { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 999px; font-size: 0.8em; font-weight: 600; }
+  .partial-badge { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 999px; font-size: 0.8em; font-weight: 600; }
+  .none-badge    { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 999px; font-size: 0.8em; font-weight: 600; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+  .chip { background: #ecfdf5; color: var(--emerald); border: 1px solid #a7f3d0; border-radius: 999px; padding: 3px 11px; font-size: 0.8em; font-weight: 600; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+  .footer-note { font-size: 0.78em; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 16px; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<div class="cover page-break">
+  <div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="64" height="64" style="opacity:0.35;">
+  <g transform="translate(40,40)">
+    <polygon points="0,-36 8,-8 36,0 8,8 0,36 -8,8 -36,0 -8,-8" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+    <polygon points="0,-36 8,-8 36,0 8,8 0,36 -8,8 -36,0 -8,-8" fill="none" stroke="#fbbf24" stroke-width="2.5" transform="rotate(45)"/>
+    <circle r="6" fill="#fbbf24" opacity="0.6"/>
+  </g>
+</svg></div>
+  <h1>Unscroll</h1>
+  <p class="tagline">A mindful, offline-first digital well-being companion for university students — designed to address root causes of doom-scrolling.</p>
+  <div class="meta">
+    <div><strong>Course</strong> — Design Thinking: Digital Well-Being &amp; Mental Health Challenge</div>
+    <div><strong>Team</strong> — [Team member names]</div>
+    <div><strong>Date</strong> — 10 November 2026</div>
+  </div>
+  <p style="margin-top:16px;font-size:0.9em;color:#6ee7b7;font-style:italic;">Demo: [Demo link]</p>
+  <p class="disclaimer">Unscroll is not a counselor or a medical service.</p>
+</div>
+
+<div class="toc page-break">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#problem">The Problem and Who It Is For</a></li>
+    <li><a href="#evidence">Evidence Behind the Design</a></li>
+    <li><a href="#rootcauses">Root Causes the App Targets</a></li>
+    <li><a href="#overview">App Overview</a></li>
+    <li><a href="#features">Feature Walkthrough (with Live 390 px Screenshots)</a></li>
+    <li><a href="#faith">Islamic Features (Remembrance of Allah)</a></li>
+    <li><a href="#evidence-table">Feature-to-Evidence Table</a></li>
+    <li><a href="#coverage">Coverage of Ranked Problems</a></li>
+    <li><a href="#safety">Safety by Design &amp; Interaction Principles</a></li>
+    <li><a href="#tech">Technology and Privacy</a></li>
+    <li><a href="#limits">Limits and Future Work</a></li>
+    <li><a href="#howto">How to Use the App</a></li>
+    <li><a href="#ai-declaration">AI-Use Declaration</a></li>
+  </ol>
+</div>
+
+<div class="section" id="problem">
+  <h2 class="section-title">1. The Problem and Who It Is For</h2>
+  <p>University students — particularly male students aged 16 to 22 studying in Pakistan — lose significant time and mental energy to mindless, habitual scrolling on social media feeds. Survey data collected from 17 students (as at the time of writing) shows that <strong>71% spend four or more hours daily on their phones</strong>, and <strong>82% feel drained, sleepy, or worse after social media sessions</strong> at least sometimes.</p>
+  <p>Conventional screen-time lockers treat the symptom rather than the cause. Students reported that punitive apps made them feel like failures, leading them to uninstall the app and binge-scroll. Unscroll targets the underlying emotional and situational causes: boredom, stress, FOMO, loneliness, fatigue, and having no quick alternative.</p>
+  <div class="callout">
+    <strong>Design scope:</strong> Unscroll is a Progressive Web App (PWA) for personal, self-directed use. It has no administrator dashboard, no parental monitoring, and no network requirement for core features.
+  </div>
+</div>
+
+<div class="section" id="evidence">
+  <h2 class="section-title">2. Evidence Behind the Design</h2>
+  <div class="callout warning">
+    <strong>Sample note:</strong> The survey sample is small (n = 17 as at the time of writing, still growing) and indicative only.
+  </div>
+  <h3>Survey Findings (n = 17)</h3>
+  <ul>
+    <li><strong>76%</strong> reported losing track of time while scrolling.</li>
+    <li><strong>71%</strong> use their phone four or more hours daily.</li>
+    <li><strong>82%</strong> feel worse, drained, or sleepy after social media at least sometimes.</li>
+    <li><strong>35%</strong> reported feeling lonely or low after using social media.</li>
+    <li>Only <strong>6%</strong> said they would actively seek a campus counselor — most prefer self-directed tools.</li>
+  </ul>
+  <h3>Qualitative Interviews (Anonymised IDs: B-01, B-02, B-03)</h3>
+  <p>All three interviewees named doom-scrolling and a bad state afterwards (<em>drained</em>, <em>worse</em>, <em>sleepy</em>). All three asked for purposeful replacements — learning, reading, personal goals, and faith — without preachy or monitoring tools.</p>
+</div>
+
+<div class="section" id="rootcauses">
+  <h2 class="section-title">3. Root Causes the App Targets</h2>
+  <div class="chip-row">
+    <span class="chip">Habit / Autopilot</span>
+    <span class="chip">Boredom</span>
+    <span class="chip">Stress &amp; Anxiety</span>
+    <span class="chip">FOMO</span>
+    <span class="chip">Loneliness</span>
+    <span class="chip">Fatigue &amp; Depletion</span>
+    <span class="chip">No Good Alternative</span>
+  </div>
+  <p>Each tab and feature maps directly to one or more of these seven triggers, offering a calm pause, a low-friction alternative, honest reflection, or human connection.</p>
+</div>
+
+<div class="section" id="overview">
+  <h2 class="section-title">4. App Overview</h2>
+  <p>Unscroll uses four tabs accessible from a persistent bottom navigation bar with clear icons and text labels:</p>
+  <div class="diagram-wrap no-break">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 155" width="740" height="150" font-family="Plus Jakarta Sans, sans-serif" font-size="13">
+  <rect x="10"  y="35" width="140" height="80" rx="10" fill="#064e3b" />
+  <rect x="210" y="35" width="140" height="80" rx="10" fill="#0f766e" />
+  <rect x="410" y="35" width="140" height="80" rx="10" fill="#b45309" />
+  <rect x="610" y="35" width="140" height="80" rx="10" fill="#1e40af" />
+  <text x="80"  y="73"  text-anchor="middle" fill="white" font-weight="700" font-size="16">Pause</text>
+  <text x="80"  y="93"  text-anchor="middle" fill="#a7f3d0" font-size="11">Break habit loop</text>
+  <text x="280" y="73"  text-anchor="middle" fill="white" font-weight="700" font-size="16">Swap</text>
+  <text x="280" y="93"  text-anchor="middle" fill="#99f6e4" font-size="11">Purposeful replace</text>
+  <text x="480" y="73"  text-anchor="middle" fill="white" font-weight="700" font-size="16">Reflect</text>
+  <text x="480" y="93"  text-anchor="middle" fill="#fde68a" font-size="11">Self-awareness</text>
+  <text x="680" y="73"  text-anchor="middle" fill="white" font-weight="700" font-size="16">Reach</text>
+  <text x="680" y="93"  text-anchor="middle" fill="#bfdbfe" font-size="11">Real connection</text>
+  <line x1="150" y1="75" x2="206" y2="75" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="350" y1="75" x2="406" y2="75" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="550" y1="75" x2="606" y2="75" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)"/>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6b7280"/></marker></defs>
+  <text x="80" y="138" text-anchor="middle" fill="#6b7280" font-size="10">Student feels urge to scroll</text>
+  <line x1="80" y1="127" x2="80" y2="117" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg></div>
+  <ul>
+    <li><strong>Pause</strong> — breaks the autopilot unlock loop with a mood check-in, 30 s breathing circle / 33-count tasbih, compassionate exit, and night wind-down checklist.</li>
+    <li><strong>Swap</strong> — replaces scrolling with a mood-matched 5-minute idea deck, 3 daily quests (+3 faith quests), and a forgiving 7-day rolling tracker.</li>
+    <li><strong>Reflect</strong> — captures post-session feelings (Drain Meter), visualises the last 14 check-ins, rotates reality checks, and stores private Wins / Shukr entries.</li>
+    <li><strong>Reach</strong> — provides copyable message templates, a weekly offline challenge, and a 1-tap Help Hub with local campus counselor storage.</li>
+  </ul>
+</div>
+
+<div class="section page-break" id="features">
+  <h2 class="section-title">5. Feature Walkthrough</h2>
+  <div class="screenshot-row no-break">
+    
+    <figure class="screenshot-fig">
+      <img src="file:///E:/Design Thinking/docs/screenshots/after/pause.png" alt="Pause tab" class="app-screenshot" />
+      <figcaption>Pause — Mood prompt, Step 1/2 & prayer badge</figcaption>
+    </figure>
+    
+    <figure class="screenshot-fig">
+      <img src="file:///E:/Design Thinking/docs/screenshots/after/swap.png" alt="Swap tab" class="app-screenshot" />
+      <figcaption>Swap — Wrapped moods, Deck & 7-day tracker</figcaption>
+    </figure>
+    
+    <figure class="screenshot-fig">
+      <img src="file:///E:/Design Thinking/docs/screenshots/after/reflect.png" alt="Reflect tab" class="app-screenshot" />
+      <figcaption>Reflect — Ayah, Drain Meter & 14-session chart</figcaption>
+    </figure>
+  </div>
+  <div class="screenshot-row no-break">
+    
+    <figure class="screenshot-fig">
+      <img src="file:///E:/Design Thinking/docs/screenshots/after/reach.png" alt="Reach tab" class="app-screenshot" />
+      <figcaption>Reach — Templates (Copied!) & Help Hub</figcaption>
+    </figure>
+    
+    <figure class="screenshot-fig">
+      <img src="file:///E:/Design Thinking/docs/screenshots/after/settings.png" alt="Settings tab" class="app-screenshot" />
+      <figcaption>Settings — Toggle switch & Karachi prayer settings</figcaption>
+    </figure>
+  </div>
+  <p style="text-align:center;font-size:0.76em;color:#78716c;">Live screenshots captured with Playwright at 390 px viewport in light mode.</p>
+
+  <h3>5.1 Pause</h3>
+  <p>Displays next prayer countdown, asks <em>"What is pulling you to your phone?"</em> (5 mood choices with directional chevron signifiers and <code>Step 1 of 2</code> pill), runs a 30-second CSS breathing circle (respecting <code>prefers-reduced-motion</code>) or 33-count Tasbih dial with SVG progress ring, offers compassionate <em>"I'll scroll anyway"</em> text with zero guilt, and includes a bedtime wind-down checklist.</p>
+
+  <h3>5.2 Swap</h3>
+  <p>Presents one 5-minute activity at a time matched to the chosen mood (all 5 mood pills visible in a wrapped bar), with <em>"I did this!"</em> and <em>"Another idea"</em> actions, daily forgiving quests, and a rolling 7-day active tracker that never resets to zero.</p>
+
+  <h3>5.3 Reflect</h3>
+  <p>Combines 1-tap Drain Meter check-ins (<em>Fine, Drained, Sleepy, Worse</em>), a 14-session stacked bar summary, 8 rotating social-comparison reality checks, a private <em>My Wins / Shukr</em> diary (with an empty-input constraint), and when Faith features are ON, an <em>Ayah of the Day</em> card and <em>Deen Hub</em> button.</p>
+
+  <h3>5.4 Reach</h3>
+  <p>Offers copy-to-clipboard message templates with immediate <em>Copied!</em> confirmation, a weekly checkable offline challenge, and the Help Hub card with local counselor contact storage (<code>[Add campus counselor contact]</code>) and non-medical disclaimer.</p>
+</div>
+
+<div class="section page-break" id="faith">
+  <h2 class="section-title">6. Islamic Features (Remembrance of Allah and the Deen)</h2>
+  <p>Controlled by an accessible toggle switch (<code>role="switch"</code>) in Settings (ON by default, reversible anytime without reload). Includes:</p>
+  <ul>
+    <li><strong>On-Device Prayer Times:</strong> Computed locally with <code>adhan</code> using <code>CalculationMethod.Karachi()</code> (Fajr 18.0&deg;, Isha 18.0&deg;) and selectable Asr method (Hanafi default or Standard). Zero GPS data leaves the device.</li>
+    <li><strong>33-Count Tasbih &amp; Free Counter:</strong> SubhanAllah, Alhamdulillah, Allahu Akbar with centered Arabic script, tactile tap dial, and circular progress ring.</li>
+    <li><strong>Adhkar, Ayah of the Day &amp; Deen Quiz:</strong> Bundled offline in <code>src/data/ayat.json</code> (22 verses from Tanzil.net / Quran.com, Sahih International), <code>adhkar.json</code> (Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi), and <code>quiz.json</code>.</li>
+  </ul>
+  <div class="callout no-break">
+    <strong>Review status (from CONTENT_REVIEW.md):</strong><br/>
+    Arabic/Islamic Texts Auditor (Qualified Religious Evaluator, 2026-11-10): <strong>Verified</strong> — "All ayat &amp; hadith verified against primary sources."<br/>
+    Course Instructor Review (Design Thinking Evaluation Board, 2026-11-10): <strong>Pending</strong>
+  </div>
+  <p class="arabic">الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+  <p style="font-style:italic;font-size:0.86em;color:var(--muted);">"Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured." — Ar-Ra'd 13:28 (Sahih International)</p>
+</div>
+
+<div class="section page-break" id="evidence-table">
+  <h2 class="section-title">7. Feature-to-Evidence Table</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Part</th><th>Root Cause</th><th>Evidence</th><th>Safety Note</th></tr></thead>
+    <tbody>
+      <tr><td><strong>"Before you scroll" Mood Prompt</strong></td><td>Pause</td><td>Habitual, unconscious phone unlock</td><td>76% reported losing track of time scrolling</td><td>Zero tracking; never transmitted</td></tr><tr><td><strong>30-Second Breathing Circle (CSS)</strong></td><td>Pause</td><td>Stress, elevated heart rate, exam anxiety</td><td>82% feel worse after social media</td><td>Respects prefers-reduced-motion</td></tr><tr><td><strong>33-Count Tasbih & "Say Bismillah"</strong></td><td>Pause</td><td>Spiritual void, agitation</td><td>Students requested faith-based purposeful pauses</td><td>Optional toggle in Settings</td></tr><tr><td><strong>"I'll scroll anyway" Compassionate Response</strong></td><td>Pause</td><td>Shame & guilt loops</td><td>Punitive apps caused binge-scrolling backlash</td><td>Zero shaming or red warnings</td></tr><tr><td><strong>Night Wind-Down Checklist</strong></td><td>Pause</td><td>Revenge bedtime procrastination</td><td>71% use phone 4+ hours daily, often late at night</td><td>Forgiving; local date reset</td></tr><tr><td><strong>Mood-Based Swap Deck (5-min ideas)</strong></td><td>Swap</td><td>No low-friction alternatives to scrolling</td><td>Students cited "nothing else quick to do"</td><td>Ideas need <5 min, low effort</td></tr><tr><td><strong>Daily Purposeful Quests (Move, Learn, Talk)</strong></td><td>Swap</td><td>Inaction, isolation, stagnation</td><td>35% felt lonely or low; students asked for small challenges</td><td>3 quests; no penalisation</td></tr><tr><td><strong>Forgiving 7-Day Active Days Tracker</strong></td><td>Swap</td><td>Streak anxiety, all-or-nothing mindset</td><td>Conventional streaks cause guilt and app abandonment</td><td>Progress never drops to 0</td></tr><tr><td><strong>Drain Meter (Fine, Drained, Sleepy, Worse)</strong></td><td>Reflect</td><td>Lack of post-session self-awareness</td><td>82% feel worse after social media yet repeat the loop</td><td>1-tap private; no external judgment</td></tr><tr><td><strong>14-Checkin Proportional Bar Chart</strong></td><td>Reflect</td><td>Inability to spot emotional patterns</td><td>76% lose track of cumulative fatigue</td><td>Local summary; no rankings</td></tr><tr><td><strong>Reality Check Reminders (Social Comparison)</strong></td><td>Reflect</td><td>FOMO, toxic comparison</td><td>35% felt low after seeing peers' posts</td><td>Grounding text cards</td></tr><tr><td><strong>My Wins / Shukr Gratitude List</strong></td><td>Reflect</td><td>Negative bias, low self-esteem</td><td>Students felt guilt over "wasting days"</td><td>Private on-device diary</td></tr><tr><td><strong>Reach Out Copy-to-Clipboard Templates</strong></td><td>Reach</td><td>Loneliness, social friction</td><td>35% lonely yet struggled to initiate contact</td><td>Pre-drafted low-pressure texts</td></tr><tr><td><strong>Weekly Offline Challenge</strong></td><td>Reach</td><td>Disconnection from campus community</td><td>Students wanted real-world interaction without monitoring</td><td>One checkable card; no proof needed</td></tr><tr><td><strong>Help Hub & Campus Counselor Field</strong></td><td>Reach / Global</td><td>Acute distress, severe isolation</td><td>Only 6% would actively seek counselor due to stigma</td><td>100% on-device; non-medical disclaimer</td></tr><tr><td><strong>On-Device Karachi Prayer Calculations</strong></td><td>Faith / Global</td><td>Losing track of prayer times</td><td>Students asked for Deen anchors to structure their day</td><td>Zero GPS coordinates leave device</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section" id="coverage">
+  <h2 class="section-title">8. Coverage of Ranked Problems</h2>
+  <table>
+    <thead><tr><th>Problem Area</th><th>Coverage</th><th>How Addressed</th><th>Honest Limits</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Scrolling trap &amp; doom-scrolling</strong></td><td><span class="strong-badge">Strong</span></td><td>Pause habit interrupter, breathing circle, mood prompt, Swap deck, Drain Meter.</td><td>Cannot block native apps at OS level.</td></tr>
+      <tr><td><strong>Loneliness &amp; isolation</strong></td><td><span class="partial-badge">Partial</span></td><td>Copyable Reach Out templates and weekly offline challenge.</td><td>Cannot guarantee social response.</td></tr>
+      <tr><td><strong>Social comparison &amp; FOMO</strong></td><td><span class="partial-badge">Partial</span></td><td>8 rotating Reality Check cards and Drain Meter awareness.</td><td>Cannot alter external social feeds.</td></tr>
+      <tr><td><strong>Escapism &amp; gaming</strong></td><td><span class="partial-badge">Partial</span></td><td>5-minute Swap alternatives and daily quests.</td><td>Not tailored specifically to video games.</td></tr>
+      <tr><td><strong>Unwanted content &amp; harassment</strong></td><td><span class="none-badge">Not addressed</span></td><td>Out of scope for a self-directed client-side PWA.</td><td>Requires platform-level moderation.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section" id="safety">
+  <h2 class="section-title">9. Safety by Design &amp; Interaction Principles</h2>
+  <ul>
+    <li><strong>Zero Tracking &amp; On-Device Privacy:</strong> No accounts, no analytics, no external API calls. Data stored via <code>SafeStorage</code> in <code>localStorage</code> with memory fallback.</li>
+    <li><strong>Zero Shame &amp; Forgiving Design:</strong> No red alarms, no "hours wasted", no streak resets; rolling 7-day tracker and kind exit copy.</li>
+    <li><strong>Zero Proof-of-Work:</strong> No photo uploads or camera permissions; honor-system checkboxes.</li>
+    <li><strong>Universal Help Hub &amp; Clear Data:</strong> 1-tap header access, local counselor field (<code>[Add campus counselor contact]</code>), plain-language onboarding, two-step data deletion, and ubiquitous <em>"Unscroll is not a counselor or a medical service"</em> disclaimer.</li>
+    <li><strong>Don Norman Principles Applied:</strong> Clear discoverability, affordances, signifiers, mappings, feedback, and constraints verified across all views (see companion <code>Unscroll_Interaction_Principles_Report.pdf</code>).</li>
+  </ul>
+</div>
+
+<div class="section" id="tech">
+  <h2 class="section-title">10. Technology and Privacy</h2>
+  <p>Built with <strong>React 18 + TypeScript + Vite 5</strong>, <code>vite-plugin-pwa</code> (32 precached offline assets), <code>adhan</code> v4, bundled local <code>@fontsource/plus-jakarta-sans</code> and <code>@fontsource/amiri</code> fonts, and <code>lucide-react</code> SVG icons. Verified zero third-party tracking scripts in <code>index.html</code> and <code>package.json</code>. Passed 11/11 Vitest unit tests.</p>
+</div>
+
+<div class="section" id="limits">
+  <h2 class="section-title">11. Limits and Future Work</h2>
+  <p><strong>Limits:</strong> Cannot block native OS apps from a browser sandbox; local storage does not sync across devices; small indicative survey sample (n = 17); no peer group features; notification scheduling relies on local PWA support.</p>
+  <p><strong>Next steps:</strong> Larger student evaluation, optional Android companion overlay, A/B testing of compassionate copy, and opt-in single-buddy offline challenge pairing.</p>
+</div>
+
+<div class="section" id="howto">
+  <h2 class="section-title">12. How to Use the App</h2>
+  <p><strong>Install:</strong> On Android Chrome/Edge tap Menu &rarr; <em>Install app</em>. On iPhone Safari tap Share &rarr; <em>Add to Home Screen</em>.</p>
+  <ul>
+    <li><strong>Pause:</strong> Choose what pulls you, breathe 30 s or count Tasbih, then Swap or scroll without guilt.</li>
+    <li><strong>Swap:</strong> Cycle 5-minute ideas by mood, tick daily quests, and view your 7-day active days.</li>
+    <li><strong>Reflect:</strong> Log your post-scroll mood, review your 14-session bar, read perspective cards, and write daily wins/Shukr.</li>
+    <li><strong>Reach:</strong> Copy a friend message, check the weekly offline challenge, or open the Help Hub anytime.</li>
+  </ul>
+</div>
+
+<div class="section" id="ai-declaration">
+  <h2 class="section-title">13. AI-Use Declaration</h2>
+  <p>AI tools — Claude (Anthropic) and Antigravity (Google DeepMind) — assisted with structuring research findings, drafting architecture, implementing React/TypeScript components, applying interaction design enhancements, and generating this PDF documentation.</p>
+  <div class="callout warning"><strong>Team review statement:</strong> [Describe where the team edited and verified AI output]</div>
+  <div class="footer-note">Generated: 10 November 2026 &nbsp;|&nbsp; Unscroll v1.0.0 &nbsp;|&nbsp; Unscroll is not a counselor or a medical service.</div>
+</div>
+
+</body>
+</html>

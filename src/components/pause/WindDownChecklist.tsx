@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Check, Pencil } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 import { SafeStorage, STORAGE_KEYS } from '../../services/storage';
 import { WindDownState } from '../../types';
@@ -105,36 +106,50 @@ export const WindDownChecklist: React.FC = () => {
           </div>
         </label>
 
-        {/* Item 2: Tomorrow's Task */}
+        {/* Item 2: Tomorrow's Task (Status badge replaces non-interactive readOnly checkbox) */}
         <div
           style={{
             padding: '10px 12px',
             backgroundColor: state.tomorrowTask ? 'var(--accent-emerald-subtle)' : 'var(--bg-card-subtle)',
+            border: state.tomorrowTask ? '1px solid var(--accent-emerald)' : '1px solid var(--border-subtle)',
             borderRadius: 'var(--radius-md)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-            <input
-              type="checkbox"
-              checked={!!state.tomorrowTask}
-              readOnly
-              style={{ marginTop: '3px', width: '18px', height: '18px', accentColor: 'var(--accent-emerald)' }}
-            />
+            <span
+              aria-hidden="true"
+              style={{
+                marginTop: '2px',
+                width: '18px',
+                height: '18px',
+                borderRadius: '4px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                backgroundColor: state.tomorrowTask ? 'var(--accent-emerald)' : 'transparent',
+                border: state.tomorrowTask ? '1px solid var(--accent-emerald)' : '2px dashed var(--text-muted)',
+                color: '#ffffff'
+              }}
+            >
+              {state.tomorrowTask && <Check size={12} strokeWidth={3} />}
+            </span>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                 Pick one task for tomorrow
               </div>
               {state.tomorrowTask && !isTaskEditing ? (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '4px', gap: '8px' }}>
                   <span style={{ fontSize: '0.82rem', color: 'var(--accent-emerald-text)', fontStyle: 'italic' }}>
                     "{state.tomorrowTask}"
                   </span>
                   <button
                     onClick={() => { setTaskInput(state.tomorrowTask); setIsTaskEditing(true); }}
-                    className="btn-subtle"
-                    style={{ fontSize: '0.75rem', padding: '2px 6px' }}
+                    className="btn btn-secondary"
+                    style={{ fontSize: '0.75rem', padding: '4px 10px', minHeight: '30px', gap: '4px' }}
                   >
-                    Edit
+                    <Pencil size={12} aria-hidden="true" />
+                    <span>Edit</span>
                   </button>
                 </div>
               ) : (
@@ -146,7 +161,7 @@ export const WindDownChecklist: React.FC = () => {
                     placeholder="e.g. Review calculus lecture 4 or submit assignment"
                     style={{
                       width: '100%',
-                      padding: '6px 10px',
+                      padding: '8px 10px',
                       borderRadius: 'var(--radius-sm)',
                       border: '1px solid var(--border-subtle)',
                       backgroundColor: 'var(--bg-primary)',
@@ -155,7 +170,12 @@ export const WindDownChecklist: React.FC = () => {
                     }}
                   />
                   <div style={{ display: 'flex', gap: '6px' }}>
-                    <button type="submit" className="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '0.78rem' }}>
+                    <button
+                      type="submit"
+                      disabled={!taskInput.trim()}
+                      className="btn btn-secondary"
+                      style={{ padding: '4px 12px', fontSize: '0.78rem', minHeight: '34px' }}
+                    >
                       Save Task
                     </button>
                     {isTaskEditing && (
@@ -163,7 +183,7 @@ export const WindDownChecklist: React.FC = () => {
                         type="button"
                         onClick={() => setIsTaskEditing(false)}
                         className="btn-subtle"
-                        style={{ padding: '4px 8px', fontSize: '0.78rem' }}
+                        style={{ padding: '4px 8px', fontSize: '0.78rem', minHeight: '34px' }}
                       >
                         Cancel
                       </button>

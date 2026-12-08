@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unscroll user journey map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f0;--ink:#12261f;--mut:#4d6259;--card:#fff;--line:#c9d6cf;--pain:#b23a48;--good:#0b7a4f;--curve:#064e3b;--hl:#f1c453;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a15;--ink:#e8f1ec;--mut:#9db2a8;--card:#16271f;--line:#2c4237;--pain:#ee8a96;--good:#5fd6a1;--curve:#5fd6a1;--hl:#f1c453;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a15;--ink:#e8f1ec;--mut:#9db2a8;--card:#16271f;--line:#2c4237;--pain:#ee8a96;--good:#5fd6a1;--curve:#5fd6a1;--hl:#f1c453;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,"Segoe UI",Arial,sans-serif;line-height:1.45;padding:28px 16px 48px}
+.w{max-width:1280px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);font-weight:800;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:70ch;margin:0 0 22px}
+.scroll{overflow-x:auto;padding-bottom:10px}
+.track{min-width:1200px}
+.curve{display:block;width:100%;height:auto}
+.curve text{font-family:inherit;fill:var(--mut);font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.col.next{border:2px dashed var(--good)}
+.col h2{font-size:18px;margin:0 0 10px;font-weight:800}
+.col h3{font-size:13px;margin:12px 0 3px;font-weight:600;color:var(--mut)}
+.col p{margin:0;font-size:14px}
+.pain p{color:var(--pain);font-weight:600}
+.fix p{color:var(--good);font-weight:600}
+.ev{margin-top:12px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.note{margin-top:18px;font-size:13px;color:var(--mut);max-width:80ch}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 8px}
+.key i{display:inline-block;width:14px;height:0;border-top:3px solid var(--curve);vertical-align:middle;margin-right:6px}
+.key i.d{border-top-style:dashed}
+</style></head><body><div class="w">
+<h1>Unscroll user journey</h1>
+<p class="sub">A composite journey of a Karachi student caught in the scrolling trap, built from interviews P1 to P9. The last stage shows how we intend Unscroll to change it. That stage still needs user testing.</p>
+<div class="key"><span><i></i>Mood from our interviews</span><span><i class="d"></i>Intended mood with Unscroll (not yet tested)</span></div>
+<div class="scroll"><div class="track">
+<svg class="curve" viewBox="0 0 1200 150" role="img" aria-label="Mood curve across six journey stages: neutral, high while absorbed, low after the cost, lowest at regret, slightly higher when trying to change, and higher again with Unscroll">
+<line x1="0" y1="75" x2="1200" y2="75" stroke="var(--line)" stroke-dasharray="4 6"/>
+<path d="M100 75 C150 75 150 40 300 40 C400 40 400 105 500 105 C560 105 560 125 700 125 C800 125 800 95 900 95" fill="none" stroke="var(--curve)" stroke-width="3.5"/>
+<path d="M900 95 C1000 95 1000 38 1100 38" fill="none" stroke="var(--curve)" stroke-width="3.5" stroke-dasharray="7 6"/>
+<g fill="var(--curve)"><circle cx="100" cy="75" r="6"/><circle cx="300" cy="40" r="6"/><circle cx="500" cy="105" r="6"/><circle cx="700" cy="125" r="6"/><circle cx="900" cy="95" r="6"/><circle cx="1100" cy="38" r="6" fill="var(--hl)" stroke="var(--curve)" stroke-width="3"/></g>
+<text x="100" y="62" text-anchor="middle">neutral</text><text x="300" y="26" text-anchor="middle">absorbed</text><text x="500" y="128" text-anchor="middle">drained</text><text x="700" y="146" text-anchor="middle">guilty</text><text x="900" y="118" text-anchor="middle">hopeful</text><text x="1100" y="24" text-anchor="middle">in control</text>
+</svg>
+<div class="cols">
+<div class="col"><h2>1. Trigger</h2><h3>What he does</h3><p>Picks up the phone in free time, at study time, at bedtime, or when friends are online.</p><h3>What he feels</h3><p>“Just five minutes.” No clear purpose.</p><div class="pain"><h3>Pain point</h3><p>Nothing separates a quick check from a long session.</p></div><div class="fix"><h3>Unscroll</h3><p>Mindful pause</p></div><div class="ev">Evidence: P2, P7, P8</div></div>
+<div class="col"><h2>2. Scrolling</h2><h3>What he does</h3><p>Scrolls or games for long stretches, eats with the phone, stays on because friends are still playing.</p><h3>What he feels</h3><p>Absorbed. Time disappears.</p><div class="pain"><h3>Pain point</h3><p>No natural stopping point.</p></div><div class="fix"><h3>Unscroll</h3><p>Gentle time nudges</p></div><div class="ev">Evidence: P1, P2, P3, P7, P9</div></div>
+<div class="col"><h2>3. The cost</h2><h3>What he does</h3><p>Stays up late, loses study time and sport. Arms and wrists hurt after long gaming.</p><h3>What he feels</h3><p>Drained, sleepy, worse than before.</p><div class="pain"><h3>Pain point</h3><p>Late nights, lost focus, physical strain.</p></div><div class="fix"><h3>Unscroll</h3><p>Post-scroll check-in makes the pattern visible</p></div><div class="ev">Evidence: P1 to P6, P8, P9</div></div>
+<div class="col"><h2>4. Regret</h2><h3>What he does</h3><p>Notices the wasted time. Keeps using the phone anyway.</p><h3>What he feels</h3><p>Guilt. He knows it hurts.</p><div class="pain"><h3>Pain point</h3><p>Awareness does not turn into action, and lectures add guilt.</p></div><div class="fix"><h3>Unscroll</h3><p>Supportive tone, no guilt messages</p></div><div class="ev">Evidence: P1, P2, P3</div></div>
+<div class="col"><h2>5. Trying to change</h2><h3>What he does</h3><p>Thinks about studying, reading, fitness or faith-based use. Imagines locks and timers.</p><h3>What he feels</h3><p>Wants a better use for the phone, not only fewer hours.</p><div class="pain"><h3>Pain point</h3><p>No easy, appealing alternative.</p></div><div class="fix"><h3>Unscroll</h3><p>Purposeful replacements</p></div><div class="ev">Evidence: P2, P4, P5, P6</div></div>
+<div class="col next"><h2>6. With Unscroll</h2><h3>What he does</h3><p>Pauses, picks a replacement such as a walk, study block, stretch or call, then checks in afterwards.</p><h3>What he feels</h3><p>Intended: in control, not shamed.</p><div class="pain"><h3>To confirm</h3><p>Does it hold up when he is tired or at night?</p></div><div class="fix"><h3>Unscroll</h3><p>All four features together</p></div><div class="ev">Evidence: add after user testing</div></div>
+</div></div></div>
+<p class="note">The mood curve is the team’s reading of what interviewees described, not a measured score. Interviewee codes are anonymised. P7 to P9 gave short written answers.</p>
+</div></body></html>

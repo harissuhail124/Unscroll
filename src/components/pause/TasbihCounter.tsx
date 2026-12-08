@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { RotateCcw, Check } from 'lucide-react';
 import { GeometricAccent } from '../common/GeometricAccent';
 
 interface TasbihCounterProps {
@@ -148,7 +149,7 @@ export const TasbihCounter: React.FC<TasbihCounterProps> = ({
             ))}
           </div>
 
-          {/* Arabic Display */}
+          {/* Arabic Display (centered mapping inside Tasbih card) */}
           <div
             className="arabic-text"
             style={{
@@ -156,7 +157,8 @@ export const TasbihCounter: React.FC<TasbihCounterProps> = ({
               fontWeight: 700,
               color: 'var(--accent-emerald-text)',
               marginBottom: '2px',
-              minHeight: '52px'
+              minHeight: '52px',
+              textAlign: 'center'
             }}
           >
             {currentStage.arabic}
@@ -169,17 +171,19 @@ export const TasbihCounter: React.FC<TasbihCounterProps> = ({
             {currentStage.meaning}
           </div>
 
-          {/* Large Tap Target Button */}
+          {/* Large Tap Target Button with SVG Progress Ring (Affordance + Feedback) */}
           {!isFinished ? (
             <button
               onClick={handleTap}
+              className="tasbih-dial"
               aria-label={`Count dhikr ${currentStage.transliteration}. Current count: ${count} of 33`}
               style={{
-                width: '170px',
-                height: '170px',
+                position: 'relative',
+                width: '176px',
+                height: '176px',
                 borderRadius: '50%',
                 backgroundColor: 'var(--accent-emerald-subtle)',
-                border: '4px solid var(--accent-emerald)',
+                border: 'none',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -190,11 +194,39 @@ export const TasbihCounter: React.FC<TasbihCounterProps> = ({
                 touchAction: 'manipulation'
               }}
             >
-              <span style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--accent-emerald-text)', lineHeight: 1 }}>
+              <svg
+                width="176"
+                height="176"
+                viewBox="0 0 176 176"
+                aria-hidden="true"
+                style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}
+              >
+                <circle
+                  cx="88"
+                  cy="88"
+                  r="82"
+                  fill="none"
+                  stroke="var(--border-subtle)"
+                  strokeWidth="6"
+                />
+                <circle
+                  cx="88"
+                  cy="88"
+                  r="82"
+                  fill="none"
+                  stroke="var(--accent-emerald)"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={2 * Math.PI * 82}
+                  strokeDashoffset={2 * Math.PI * 82 * (1 - count / currentStage.target)}
+                  style={{ transition: 'stroke-dashoffset 0.15s ease' }}
+                />
+              </svg>
+              <span style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--accent-emerald-text)', lineHeight: 1, position: 'relative' }}>
                 {count}
               </span>
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-                of 33 • Tap
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px', position: 'relative' }}>
+                of 33 • Tap anywhere
               </span>
             </button>
           ) : (
@@ -267,7 +299,8 @@ export const TasbihCounter: React.FC<TasbihCounterProps> = ({
           className="btn btn-secondary"
           style={{ padding: '6px 14px', fontSize: '0.82rem' }}
         >
-          Reset
+          <RotateCcw size={14} aria-hidden="true" />
+          <span>Reset</span>
         </button>
         {!standalone && onCancel && (
           <button
@@ -284,7 +317,8 @@ export const TasbihCounter: React.FC<TasbihCounterProps> = ({
             className="btn btn-subtle"
             style={{ padding: '6px 14px', fontSize: '0.82rem' }}
           >
-            Finish Early
+            <Check size={14} aria-hidden="true" />
+            <span>Finish Early</span>
           </button>
         )}
       </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Copy, Check } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 import { REACH_TEMPLATES, ReachTemplate } from '../../data/reachTemplates';
 
@@ -83,10 +84,12 @@ export const TemplateCards: React.FC = () => {
                 </span>
                 <button
                   onClick={() => handleCopy(t)}
+                  aria-live="polite"
                   className={`btn ${isCopied ? 'btn-primary' : 'btn-secondary'}`}
-                  style={{ padding: '4px 10px', fontSize: '0.75rem', minHeight: '28px' }}
+                  style={{ padding: '4px 10px', fontSize: '0.75rem', minHeight: '32px', gap: '4px' }}
                 >
-                  {isCopied ? 'Copied!' : 'Copy'}
+                  {isCopied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                  <span>{isCopied ? 'Copied!' : 'Copy'}</span>
                 </button>
               </div>
 

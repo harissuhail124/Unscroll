@@ -70,6 +70,7 @@ const AppContent: React.FC = () => {
 
       <Header
         currentTab={currentTab}
+        isSettingsOpen={isSettingsOpen}
         onOpenHelpHub={() => {
           setIsHelpHubOpen(true);
           window.location.hash = '#helphub';
@@ -104,7 +105,11 @@ const AppContent: React.FC = () => {
         )}
       </main>
 
-      <Navigation currentTab={currentTab} onSelectTab={handleSelectTab} />
+      <Navigation
+        currentTab={currentTab}
+        isSettingsOpen={isSettingsOpen}
+        onSelectTab={handleSelectTab}
+      />
     </div>
   );
 };

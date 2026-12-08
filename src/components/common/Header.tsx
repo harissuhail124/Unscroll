@@ -1,13 +1,16 @@
 import React from 'react';
+import { LifeBuoy, Settings } from 'lucide-react';
 import { GeometricAccent } from './GeometricAccent';
 
 interface HeaderProps {
   currentTab: string;
+  isSettingsOpen?: boolean;
   onOpenHelpHub: () => void;
   onOpenSettings: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  isSettingsOpen = false,
   onOpenHelpHub,
   onOpenSettings
 }) => {
@@ -23,44 +26,53 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-        {/* 1-tap Persistent Help Hub link required across all views */}
+        {/* 1-tap Persistent Help Hub link required across all views (Signifier + Discoverability) */}
         <button
           onClick={onOpenHelpHub}
           className="btn-subtle"
           style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '5px',
             padding: '5px 10px',
             fontSize: '0.78rem',
             fontWeight: 600,
             color: 'var(--accent-teal)',
             backgroundColor: 'var(--accent-teal-subtle)',
             borderRadius: 'var(--radius-full)',
-            border: '1px solid var(--border-subtle)',
+            border: '1px solid var(--accent-teal)',
             cursor: 'pointer',
-            minHeight: '32px'
+            minHeight: '34px'
           }}
           aria-label="Open Help Hub and Campus Counselor contact"
         >
-          Help Hub
+          <LifeBuoy size={14} aria-hidden="true" />
+          <span>Help Hub</span>
         </button>
 
         {/* Settings Button */}
         <button
           onClick={onOpenSettings}
           className="btn-subtle"
+          aria-pressed={isSettingsOpen}
           style={{
-            padding: '5px 8px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '5px',
+            padding: '5px 10px',
             fontSize: '0.78rem',
             fontWeight: 600,
-            color: 'var(--text-secondary)',
-            backgroundColor: 'var(--bg-card-subtle)',
+            color: isSettingsOpen ? '#ffffff' : 'var(--text-secondary)',
+            backgroundColor: isSettingsOpen ? 'var(--accent-emerald)' : 'var(--bg-card-subtle)',
             borderRadius: 'var(--radius-full)',
-            border: '1px solid var(--border-subtle)',
+            border: isSettingsOpen ? '1px solid var(--accent-emerald)' : '1px solid var(--border-subtle)',
             cursor: 'pointer',
-            minHeight: '32px'
+            minHeight: '34px'
           }}
           aria-label="Settings"
         >
-          Settings
+          <Settings size={14} aria-hidden="true" />
+          <span>Settings</span>
         </button>
       </div>
     </header>
